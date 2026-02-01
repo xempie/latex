@@ -1,0 +1,515 @@
+%************************************************
+\chapter{Experiment 1: Inter-brain Synchrony in Real-world and VR}\label{ch:study1} 
+%************************************************
+
+\section{Introduction}
+
+This chapter addresses the first research question (RQ1) of this thesis: \textit{"Does brain synchronization happen during collaboration in a Virtual Reality environment under similar circumstances as in the real world?"} Building on the objectives outlined in Chapter 1, it examines whether collaborative tasks performed in immersive \ac{VR} produce inter-brain synchronization patterns comparable to those observed in face-to-face real-world settings. This foundational comparison is essential for validating the use of \ac{VR} in social neuroscience and for assessing its potential to support naturalistic collaborative interactions. The chapter outlines the experimental design used to explore this question, including EEG hyperscanning setup, participant procedures, and task structure. It then presents results comparing brain synchronization in both settings and discusses the implications for understanding neural dynamics in VR-mediated collaboration.
+
+%This experiment explores brain synchronization between people in Virtual Reality (\ac{VR}) and compares it to brain synchronization in the real world.
+Recent neuroscience research has shown that brain activity can synchronize between people engaged in a cooperative task \citep{williams2007using, mu2018neural,toppi2016investigating}. The synchronization level can be a measure of efficiency in collaboration, that may enhance the utility of standard outcome measures such as response time, accuracy and engagement. Brain synchronization may provide feedback for facilitating collaboration, enhancing learning and improving team performance \citep{szymanski2017teams}. This is because successful teams have a "shared attention" resulting from more functional connectivity between the neuroelectric activities of the team members \citep{astolfi2011imaging}. 
+
+Brain synchronization has been widely examined across various tasks involving social interaction, especially in cooperative and competitive situations \citep{park2022inter, mendoza2024implementation, sree2021task}. However, limited research has focused on brain synchronization in \ac{VR}. Prior studies have indicated that individuals tend to behave similarly in both real-world and \ac{VR} environments \citep{bailenson2003interpersonal, gillath2008can}. This raises an important question: whether brain synchronization occurs in \ac{VR} in a manner comparable to the real world. This question is especially relevant due to possible perceptual and cognitive differences between \ac{VR} and reality, which may affect the observation of brain synchronization.
+
+Relatively little research has been conducted on brain synchronization in \ac{VR}, but preliminary results are promising as they show collaborative tasks in \ac{VR} can significantly impact inter-brain synchrony. \citet{gumilar2022inter} found that that gaze direction plays a crucial role in inter-brain synchrony during collaboration in \ac{VR} (\autoref{fig:bconnections}). Furthermore, collaborative design behavior in \ac{VR} based on inter-brain synchrony has been explored, highlighting the differences in collaborative design behavior between \ac{VR} and the real world, and providing objective evidence for studying human neural activity in natural environments \citep{ogawa2023inter}. \citet{gumilar2021comparative} reports on a hyperscanning study in \ac{VR} that replicates a previous study on hyperscanning in a real world finger tracking task \citep{yun2012interpersonal}, finding that brain synchronization also occurs in \ac{VR}. Similarly, emerging work in the field of hyperscanning and \ac{VR} by other researchers \citep{barde2019inter, hajika2019hyperdrum} demonstrates that hyperscanning can be used across a range of applications to improve collaborative experiences in \ac{VR}. Overall, \ac{VR} has shown a similar impact on inter-brain synchrony in comparison to the real world environment during collaborative tasks, offering promising avenues for future research and improvements in collaborative \ac{VR} experiences. 
+
+\begin{figure}[th]
+    \centering
+    \fbox{\includegraphics[width=1\columnwidth]{Chapters/images/exp1/brain-connections.jpg}}
+    \captionsetup{font={small, it}}
+    \caption{Analysis used in hyperscanning to investigate between brain relationships. (A) From \cite{yun2012interpersonal} The phase locking value (\ac{PLV}) topography between various regions of interest for two participants is depicted for Theta and Beta oscillations. (B) From \citep{gumilar2022inter} Significant number of inter-brain connections appeared to be in the same frequencies for Theta band }
+    \label{fig:bconnections}
+\end{figure}
+
+These studies have focused on joint action tasks in \ac{VR}, such as finger tracking \citep{gumilar2021comparative} and elevating collaborative artistic experiences \citep{hajika2019hyperdrum}, but no studies have been conducted on joint attention tasks. Joint attention refers to the coordinated focus of two or more individuals on a common target. This concept plays a crucial role in social interactions, aiding in understanding others' intentions and goals \citep{battich2021impact}. Research suggests that joint attention can enhance visual information encoding and processing, potentially impacting multisensory integration tasks \citep{lee2021joint}. Previous research has showed that brain synchronization occurs in real world joint attention tasks, such as a visual search activity \citep{szymanski2017teams}. In this study, brain synchronization observed during a \ac{VR} joint attention task is reported and compared to synchronization recorded during the same task conducted in the real world.
+
+The main contributions of this experiment are:
+\begin{enumerate}
+    \item Presenting the first known example of a brain synchronization study completed in \ac{VR} for a joint attention task.
+    \item Providing a comparative study comparing brain synchronization in both \ac{VR} and the real world for the same joint attention task.
+    \item Demonstrating empirical evidence of correlation between task performance and inter-brain synchrony.
+\end{enumerate}
+
+%In the following sections, an outline of related work is first provided, explaining how it informs the current study. The methods used to conduct the study are then described. This is followed by a review of the data analysis techniques and the results obtained after processing. A discussion section is then presented, in which the findings are contextualized and the limitations of the study are addressed. Finally, the paper concludes with suggestions for future extensions of this research.
+
+%\section{background}
+%The present study is grounded in earlier research on hyperscanning and visual search tasks. In this section, key related work in each of these areas is reviewed, and the ways in which this study extends beyond previous efforts are discussed.
+
+%\subsection{Hyperscanning}
+%Hyperscanning is the simultaneous acquisition or recording of neural activity from two or more individuals who are interacting during a particular motor or cognitive task \citep{fabio2014social}. This can be done using several recording techniques. For example, functional near-infrared spectroscopy (\ac{fNIRS}) hyperscanning uses InfraRed (IR) light shone into the head as a method to measure inter-personal interactions in a natural context \citep{scholkmann2013new}. Functional Magnetic Resonance Imaging (\ac{fMRI}) images deeper into the brain, and is a technique which was used for hyperscanning for the first time in 2002 \citep{montague2002hyperscanning}. However, the most common method is to use multiple electroencephalographic (\ac{EEG}) recordings for simultaneous measurement of brains during a cooperative task \citep{babiloni2006hypermethods}. 
+
+%The primary purpose of using hyperscanning is to look for synchronization of brain activity, which tends to occur when two or more people collaborate to achieve a common goal. For instance, by using hyperscanning in a training scenario, it is possible to accurately assess neural connectivity between brains in real-time which can enable the trainer to make dynamic and more accurate decisions about the approach to be taken during the training process \citep{barde2020review}. Accurate real-time analysis is one of the overarching goals of the research that is being pursued in the use of hyperscanning and \ac{VR}. However, advances in this field have only been possible in recent years.
+
+%The number of hyperscanning studies have increased owing to the growing availability of low cost, high quality \ac{EEG} hardware and software tools. In recent years, \ac{EEG} hardware has evolved from being an unwieldy and wired piece of equipment to a wireless and easy-to-use tool. Modern day \ac{EEG} headsets enable researchers to run studies in more real-world environments (i.e. outside the lab) and even allow for ambulatory studies to be carried out \citep{liebherr2021eeg}.
+
+%A common thread that links a majority of the hyperscanning  studies is that they were mostly carried out in a traditional lab setting \citep{saito2010stay, yun2012interpersonal} or were set-up to mimic a real-world scenario \citep{babiloni2006hypermethods, toppi2016investigating}. Some studies attempted to investigate the effect of face-to-face interactions between participants using a variety of different tasks, including finger pointing/tracking exercises \citep{yun2012interpersonal}, music performance \citep{acquadro2016music} and economic exchange \citep{tang2016interpersonal}. The finger tracking task is especially popular among researchers because gesture is thought to represent the most basic form of social interaction, besides eye gaze \citep{yun2012interpersonal}. Finger tracking allows us to look at synchrony from a neural as well as physical perspective, i.e. physical manifestation of inter-brain synchrony by means of identical or mirrored body movements among participant pairs.
+
+%Hyperscanning has been used to explore collaboration in the real world, but there has been little research that has applied it in \ac{VR} \citep{barde2019inter,barde2020review,gumilar2021connecting}. In one of the few examples, \cite{gumilar2021comparative} conducted a finger tracking task in \ac{VR}, extending earlier work by  \cite{barde2019inter}. Both of these papers report that they were able to observe brain synchronization in \ac{VR} that matched brain activity in the same real world task. However these papers were based on joint action tasks, not on joint attention task.  
+
+%Given the limited research in this area, an effort is made in this study to address the gap by examining how \ac{VR} and neural activity measurements can be combined to investigate cognitive tasks in collaborative \ac{VR} settings. The aim of this research is to understand how monitoring neural activity in \ac{VR} can be used to measure inter-brain synchrony during a joint attention task, and how these measurements compare to those taken in real-world environments. Specifically, brain synchronization during collaboration on a visual search task in \ac{VR} is explored, extending earlier work conducted in real-world contexts \citep{szymanski2017teams}.
+
+\section{Joint Attention and Visual Search Tasks}
+Vision is widely regarded as the most dominant of the human senses \citep{krishna2012integrative}. It is relied upon for navigating environments and for confirming information detected through auditory input \citep{witkin1952sound, jackson1953visual}. The visual system depends on various complex cues—such as color, depth, and motion—to make accurate judgments about objects or regions of interest and the contexts in which they appear.
+
+Visual search tasks involve finding specific objects among distractors in a visual display, whether viewing 2D or 3D environments, with varying levels of cognitive demand \citep{brian2023visual, zhang2022visual}. These tasks can range from routine searches like locating keys on a table to more critical searches like identifying tumors in medical images \citep{samiei2022target}. The efficiency of visual search can be influenced by factors such as the size and eccentricity of the target object, with larger and more eccentric targets being found faster with fewer fixations \citep{wolfe2010visual}. 
+
+It is the complexities encompassing the visual sense which makes visual search tasks a great tool to analyze a number of factors that affect interaction, cognition and other processes. For example, researchers have used visual search tasks to explore the difference between how visual and auditory cues are assimilated in order to locate a target in an environment \citep{barde2020use}. Other researchers have looked at how motivation and the strategies employed by users affect performance in a visual search task \citep{miranda2014intrinsic, boot2009stable}. 
+
+In the neuroscience domain, visual search tasks have been used to induce neural activity of a given band of frequencies \citep{tallon1997oscillatory}, to study memory \citep{postle2021cognitive, peterson2001visual} and to study the effect of visual distractors on task performance \citep{won2020changes, tanrikulu2020encoding}, among other things. While an exhaustive review is beyond the scope of this chapter, it is evident that visual search is a widely used method in cognitive and perceptual research. This technique has been frequently employed to investigate how individuals process visual information, identify targets within complex scenes, and allocate attention across different environments. Visual search tasks can also be adapted to study a range of cognitive and neurological processes that affect our functioning as humans. 
+
+Employing visual search tasks in \ac{VR} offers a valuable method for studying human attention processes. Studies have shown that \ac{VR} can provide a more ecologically valid setting for visual search experiments, allowing for improved visual realism and participant interaction \citep{hadnett2022contributed}. Research has also demonstrated that immersive \ac{VR} technology can effectively evaluate spatial and distractor inhibition attention using complex 3D objects, replicating previous findings and supporting the use of \ac{VR} for such assessments \citep{ajana2023feature}. Distractions in \ac{VR} activities can impact task performance, with task-oriented selective attention enhancing performance without compromising the flow experience \citep{bian2020role}. So, this collective evidence reveals the potential of \ac{VR} for investigating visual search tasks and its connection to attention mechanisms, including joint attention systems.
+
+There are a number of papers that used hyperscanning to explore brain synchronization in joint attention tasks in the real world. For example, Lachat et al. \cite{lachat2012oscillatory} performed a hyperscanning study and used an eye-gaze task in a face-to-face setup to find the relation between joint attention and alpha and mu bands. Szymanski et al. \cite{szymanski2017teams} provided evidence that during joint attention in a visual search study, local and inter-brain phase synchronization increases and behavioral team performance is correlated with phase synchronization. They also found that neural phase synchronization correlates to social facilitation, which may reveal  neural correlates for better performance among some teams when compared to others. 
+
+A novel contribution is made in this study by presenting results from what is believed to be the first joint attention brain synchronization experiment conducted in \ac{VR}, with comparisons drawn to studies carried out in real-world settings. In the following section, the experimental method is described, including the hypothesis, task design, and participant details.
+
+\section{Method}
+This study aimed to investigate neural synchronization during collaborative visual search tasks by comparing performance and inter-brain connectivity between a real-world environment and a \ac{VR} setting. The methodology was carefully designed to replicate previous real-world paradigms while using the capabilities of immersive \ac{VR} technology. The following sections outline the specific hypotheses tested, as well as the experimental procedures employed to collect and analyze behavioral and neural data.
+
+\subsection{Hypothesis}
+The main purpose of this experiment was to evaluate inter-brain synchrony in a \ac{VR} environment during a representative joint visual search task by comparing the results obtained in \ac{VR} with those from a real-world study. Such comparisons are considered good indicators of how real-world tasks translate to \ac{VR} through maintaining similar neural activity patterns as observed in real-world interactions \citep{gumilar2021comparative}. Moreover, these comparisons provide clear evidence demonstrating that neural inter-connectivity could be achieved in \ac{VR} similarly to real-world conditions.
+
+The use of \ac{VR} has previously been associated with positive impacts on collaboration efficiency \citep{xanthidou2023collaboration}. Virtual knowledge sharing has been highlighted in earlier studies to positively influence team effectiveness, particularly when supported by collaborative technologies \citep{farooq2023moderating}. Remote collaboration in \ac{VR}, especially through \ac{HMDs}, has also been reported to enhance the sense of co-presence among users, indicating improved effectiveness of collaboration \citep{latini2022assessing,bayro2022subjective}.
+
+%Thus, it was investigated whether brain synchronization in \ac{VR} collaborative tasks was higher than that observed in comparable real-world tasks.
+Building on this earlier research, this study explores whether brainwave synchronization can occur between multiple individuals in \ac{VR} engaged in a joint attention task similar to that observed in a real-world settings. If brain synchronization does occur, then how closely synchronization in \ac{VR} resembles that in the real-world environment should be evaluated.
+
+Given the growing evidence that \ac{VR} environments can support naturalistic social interactions and enhance collaboration efficiency \citep{xanthidou2023collaboration, farooq2023moderating, latini2022assessing, bayro2022subjective}, it was further hypothesized that phase synchronization could also emerge during joint tasks conducted in \ac{VR}. While immersive \ac{VR} alters sensory and perceptual experiences compared to real-world settings, previous work \citep{dikker2017brain} suggests that it can still elicit neural mechanisms supporting co-presence and shared attention. Thus, it was proposed that inter-brain synchronization in VR would not differ significantly from that observed in the real-world.
+
+Finally, recent studies have highlighted that certain aspects of VR-supported collaboration -—such as reduced physical constraints, enhanced shared visualization, and improved focus on the task—- can lead to superior task performance compared to traditional real-world collaboration \citep{xanthidou2023collaboration, farooq2023moderating}. Based on these findings, it was reasoned that participants might perform the visual search task more efficiently in the VR environment than in the real-world setting. Therefore, the hypotheses formulated for this study were as follows:
+\begin{itemize}
+  \item \textbf{H1.1:} Inter-brain phase synchronization will increase during visual search task cooperation in the real-world (reproducing the result of previous real world studies).
+  \item \textbf{H1.2:} Phase synchronization will occur during a visual search task in \ac{VR} in a manner which is not significantly different than the real-world.
+  \item \textbf{H1.3:} Task performance in \ac{VR} will be higher than in the real-world.\\
+\end{itemize}
+%\subsection{Participants}
+%Twenty-eight individuals (9 female, 19 male) were recruited via flyers, university mailing lists, social media advertisements and personal contacts. Participants were mostly university students or staff aged between 21 and 39 years (M = 29.11, SD = 6.27). All pairs of subjects knew each other previously (i.e., were classmates or colleagues). All participants were right-handed, presented normal or corrected-to-normal visual acuity, and provided informed written consent to participate in the study. No neurological, psychiatric or psychological problems or brain injury history were reported by any of the participants, as determined in a preliminary screening phase. They were also asked if they have previous experience with \ac{VR}. Nine out of 28 participants (32\%) didn't have any experience with \ac{VR} while 51.5\% used \ac{VR} several times per month.
+
+%Prior to conducting the experiment, the required sample size to achieve adequate statistical power was calculated using G*Power version 3.1. It was determined that a sample size of 24 participants was necessary to achieve a statistical power of 0.85. Therefore, the sample used in this study was sufficient to ensure experimental validity. Participation in the study was voluntary, and each participant was compensated with a \$40 gift voucher for their involvement.
+
+\subsection{Experimental Design and Procedure}
+The study was designed as a 2x2 within-subjects experiment with two factors: (1) environment and (2) cooperation. Participants experienced four conditions in total; in each environment (\ac{VR} or \ac{RW}) there were two conditions where participants performed a visual search task individually, or completed the task as a team. 
+
+In the team conditions, participants sat side by side in the same room, sharing the same view and able to see each other’s avatars. They were presented with a question about a specific object to search for in the upcoming scene and asked to determine the number of times that object appeared. Participants were instructed in team condition to decide on a strategy to collaborate and find the objects faster and in a more accurate way. For example they could divide the shelves in 2 sections (i.e. top/down or left/right of the shelves) and each participant looked for the objects only in half of the shelves. 
+
+In the individual condition, each participant was instructed to independently search for specific target objects and report how many they could find, either in the real-world or the \ac{VR} environment. Unlike the team condition, no collaboration or communication was permitted; participants completed the task entirely on their own, relying solely on their individual attention and memory. Each participant performed this condition in the absence of their partner to ensure the task remained fully independent.
+
+
+The visual search task for participants involved locating target objects within a static scene. This static scene included 82 distractor objects usually found in an office or home (e.g., toys, kitchenware, office stationary and small home objects). The objects used and the experiment method followed was adapted from a similar real world study reported in \cite{szymanski2017teams}.
+
+The object combinations were displayed on a wall using a video projector for the real-world condition (\ac{RW}) and were presented in \ac{HMDs} for the \ac{VR} condition (\autoref{fig:study-design}). At the beginning of each trial, participants were briefly shown a blank scene displaying the name of a target object. This was followed by the appearance of object combinations arranged on shelves, where participants searched for the specified target. Users had the freedom to look around in the \ac{VR} environment as they normally would in the real-world. This was done to mimic, as closely as possible, the task carried out in the real-world condition. 
+
+In either the \ac{RW} or \ac{VR} environments participants were asked to count a specific target object on the shelves in front of them, which could be zero, one or two objects in a collection of random objects. The same object never appeared as a target more than once in the same display condition, and each time a different combination of random objects was displayed for them. This was done to prevent participants from being able to memorize and predict the placement of target objects during the experiment. These conditions were designed for both the \ac{RW} and \ac{VR} environments. 
+
+%The study was designed as a 2x2 within-subjects experiment with two factors: (1) environment and (2) cooperation. Participants experienced four conditions in total; in each environment (\ac{VR} or \ac{RW}) there were two conditions where participants performed the task individually, or completed the task as a team. In team conditions, participants sat side by side in the same room, having the same view and they were given a question about the object which they had to look for in the next scene, and to find the number of occurrences of that specific object. Participants were instructed in team condition to decide on a strategy to collaborate and find the objects faster and in a more accurate way. For example they could divide the shelves in 2 sections (i.e. top/down or left/right of the shelves) and each participant looked for the objects only in half of the shelves. 
+
+In both individual and team conditions, each participant was asked to find 14 objects in 14 different scenes of random placements in each environment condition (\ac{VR} and \ac{RW}). In the \ac{VR} mode, participants had to wear HTC VIVE \ac{VR} \ac{HMDs} and experienced the same number of scenes. The  VIVE headset featured a 110 degree field of view, 1080×1200 pixel resolution per eye, and a refresh rate of 90Hz and built-in headphones. While in both the \ac{RW} or \ac{VR} environments participants wore an EEG headset to capture brain activity. More information is give about this below.
+
+In this study, the order of environments and conditions for study groups was randomly selected to counterbalance the experiment, however the order of questions was the same for each group. In the individual condition in both environments, participants were given the same set of questions and objects placement while each participant could not see the other participants' scenes and questions during the experiment in the study room.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Chapters/images/exp1/rw-study.jpg} \\
+    \vspace{0.5em}
+    \includegraphics[width=0.8\linewidth]{Chapters/images/exp1/vr-study.jpg}
+    \captionsetup{font={small, it}}
+    \caption{A set of 82 distracting objects in A) the real world adapted from \cite{szymanski2017teams} and B) the \ac{VR} environment.}
+    \label{fig:study-design}
+\end{figure}
+
+\begin{figure}
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/study-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/study-vr.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{\ac{EEG} hyperscanning during the study in A) the real world and B) the \ac{VR} environment}
+    \label{fig:study-eeg}
+\end{figure}
+
+After three practice trials, the main task started in which participants saw three scenes with collections of objects from where the participants were asked to find target objects and count their number. The target object that was required to be found was communicated to them in advance by showing a message on the screen asking to find a certain object. Once reading the question, participants pulled the trigger on a handheld controller which showed a scene in which a shelf of objects was displayed. Participants were required to search  this scene to decide on the number of targets they had found. Following this, they moved to the next scene by pressing the trigger on a handheld controller which showed the same question again and they had to call out the answer, i.e. the number of objects they found. \ac{EEG} signals were recorded at the beginning of the search task and paused at the end of the task so the synchronization was based on the starting and ending time of the activity (\autoref{fig:study-eeg}). This ensured that neural activity that was recorded only represented the time that was spent on collaborative search tasks which was mostly less than 20 seconds to answer each question.
+
+After each team condition, subjects were surveyed on how they felt about their partner's presence and cooperation during the visual search task. This was done by asking them to complete a short Likert scale survey (\autoref{fig:survey}), where they rated items on a scale of 1 (totally disagree) to 7 (totally agree). This questionnaire was adapted from a study by \cite{gupta2016you}. 
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/survey.jpg}
+    \captionsetup{font={small, it}}
+    \caption{Likert scale rating questions on co-presence and cooperation adapted from \cite{gupta2016you}}
+    \label{fig:survey}
+\end{figure}
+
+\subsection{EEG Data Acquisition}
+During the tasks, neural activity was recorded using two sets of 32 electrode (Ag/AgCl) Brain Vision LiveAmp \ac{EEG} devices \footnote{https://pressrelease.brainproducts.com/liveamp/}. Separate amplifiers with individual ground electrodes were used for each person linked to two PCs to collect synchronized brain signals. For the placement of \ac{EEG} electrodes on the scalp, the international 10-20 system was used. The \ac{EEG} channels were recorded at a sampling rate of 512 Hz. Two other computers with multiple synchronized screens were used for stimulus presentation. 
+
+Prior to data collection, electrode placements were adjusted until all signals indicating optimal impedance $<$ 10 $\mathrm{k}\Omega$ and minimizing the proportion of bad channels to near zero across conditions. While post hoc impedance variations were not quantified, signal quality was evaluated by comparing alpha power spectra (8–13 Hz) between conditions. No significant differences were observed (RW: M = 1.8 $\mu\mathrm{V}^2$, SD = 0.4; VR: M = 1.7 $\mu\mathrm{V}^2$, SD = 0.5; t(23) = 0.82, p = 0.42). These values align with typical resting-state \ac{EEG} norms, suggesting that technical limitations from the \ac{VR} headset did not introduce substantial biases in the experiment data.
+
+\subsection{Behavioral Analysis}
+The  accuracy  of  answers  was  calculated  for each  individual  and  team  conditions using  the  data analysis methods provided in prior work \citep{szymanski2017teams}. Behavioral data were analyzed by measuring participants’ accuracy (correct identification of 0, 1, or 2 target objects) and response time during each trial, across individual and team conditions in both VR and real-world settings. Paired t-tests and regression analyses were used to compare performance across conditions and to examine the relationship between task performance and inter-brain synchrony. Efficiency was calculated based on the number of correct answers, and the time participants took to find the objects was also recorded. These were compared between the team and the individual sessions as well as \ac{VR} and \ac{RW} environments.
+
+\subsection{EEG Data Analysis}
+Two pairs (one male-male and one female-female) were excluded from the analysis due to  technical issues with \ac{EEG} recording hardware. As a result, only data from 24 participants (twelve pairs) was analyzed. The recorded data was processed using MNE Python\footnote{https://mne.tools/stable/index.html} and the HyPyP library for Python \citep{ayrolles2021hypyp}. This was done to determine  which  environment  showed  a  higher  neural  synchrony  in  social  sessions. Prior research suggested that the \ac{CCorr} offers enhanced robustness in detecting artificial inter-brain associations \citep{burgess2013interpretation}. Therefore, the \ac{CCorr} method \citep{jammalamadaka2001topics} was employed to evaluate the synchrony between the two cerebral signals. The integration of this equation into the HyPyP library facilitated its application for analyzing inter-brain synchronization data.
+
+To reduce electrical interference, the \ac{EEG} data were initially pre-processed using a 50 Hz notch filter and a band-pass filter (1–60 Hz). The filters were implemented using the MNE-Python library \citep{gramfort2013meg}, employing finite impulse response (FIR) filters to preserve phase information critical for \ac{PLV} calculations. Default filter orders were used as provided by MNE-Python version 22.3.0, ensuring minimal distortion of the phase relationships between signals. 
+
+Motion artifacts induced by the \ac{VR} headset, along with eye movement and muscle (EMG/EOG) noise, were addressed using a machine learning technique from MNE-Python integrated into the HyPyP module, a Python tool for inter-brain synchrony research as well as \ac{ICA}. To assess signal quality, the \ac{SNR} was estimated post-preprocessing for a subset of data, yielding an average \ac{SNR} of approximately 3.2 dB (SD = 0.8 dB) across conditions, indicating acceptable signal clarity for phase synchronization analysis despite the challenges posed by \ac{VR} headset movements. An automatic rejection threshold, implemented via the auto-reject package \citep{jas2017autoreject}, rejected approximately 5-10\% of epochs across participants, with paired rejection ensuring synchrony analysis integrity. When a participant's data was rejected, the corresponding epoch for the other participant was automatically rejected as well. 
+
+\subsection{Phase Locking Value Analysis}
+The Phase Locking Value (\ac{PLV}) is a measurement of the relative phase difference between two signals \citep{lachaux1999measuring}. In \ac{EEG} hyperscanning, the \ac{PLV} is used to analyze the phase of pairs of simultaneous \ac{EEG} signals. This is one of the most frequently used methods to demonstrate that brain-to-brain coupling exists between individuals in social interactions  \citep{haresign2022measuring, gumilar2021connecting}. The \ac{PLV} takes values on the scale of [0, 1] with 0 being the situation where there is no phase synchrony and 1 reflecting the situation where relative phases are identical in all trials. From filtered and pre-processed \ac{EEG} data, the phase value of the signal using the Hilbert transform can be extracted. As originally proposed by \cite{lachaux1999measuring}, \ac{PLV} is derived from this phase information by calculating a time-varying value for neural synchrony and is computed as:
+
+\begin{equation}\label{eq:plv}
+PLV_{ij} = \left|{\frac{1}{N} \sum e^{(\phi_i - \phi_j)}}\right|
+\end{equation}
+
+Where \textit{N} indicates the total number of epochs (the data organized into equal parts according to a specified time frame) and $\phi_i$ and $\phi_j$ indicates the phase of the signals for the electrodes i and j, and  $\phi_i$-$\phi_j$ are the electrode phase differences. Inter-brain synchrony analysis calculates the \ac{PLV} value for each pair of electrodes $i$ and  $j$, each belonging to a different subject.
+
+In this study, the phase locking value (\ac{PLV}), referred to as the "real" \ac{PLV} for this analysis, was first calculated for each set of 1024 (32×32) connections, in accordance with Equation~\ref{eq:plv}. For the control measure, random \ac{PLV} scores were generated by randomizing the epoch of the recorded data prior to \ac{PLV} calculation. This randomization process was iterated 200 times for each electrode pair, resulting in a distribution of 200 randomized \ac{PLV} scores. Subsequently, the "real" \ac{PLV} score for each electrode pair was compared to the distribution of randomized \ac{PLV} scores. This comparison allowed for the evaluation of whether the observed \ac{PLV} score exceeded the level of random chance synchronization \citep{yun2012interpersonal}, and if it was significant.
+
+%termed "random \ac{PLV}," was employed to assess the significance of the observed Phase-Locking Value (\ac{PLV}) scores. 
+\subsection{Participants}
+Twenty-eight individuals (9 female, 19 male) were recruited via flyers, university mailing lists, social media advertisements and personal contacts. Participants were mostly university students or staff aged between 21 and 39 years (M = 29.11, SD = 6.27). All pairs of subjects knew each other previously (i.e., were classmates or colleagues). All participants were right-handed, presented normal or corrected-to-normal visual acuity, and provided informed written consent to participate in the study. No neurological, psychiatric or psychological problems or brain injury history were reported by any of the participants, as determined in a preliminary screening phase. They were also asked if they have previous experience with \ac{VR}. Nine out of 28 participants (32\%) didn't have any experience with \ac{VR} while 51.5\% used \ac{VR} several times per month.
+
+Prior to conducting the experiment, the required sample size to achieve adequate statistical power was calculated using G*Power version 3.1. It was determined that a sample size of 24 participants was necessary to achieve a statistical power of 0.85. Therefore, the sample used in this study was sufficient to ensure experimental validity. Participation in the study was voluntary, and each participant was compensated with a \$40 gift voucher for their involvement.
+
+\section{Results}
+\subsection{Phase Locking Value}
+In this experiment, the phase locking value (\ac{PLV}) method was adopted using the HyPyP package, and the analysis approach proposed by \cite{gumilar2022inter} was applied to determine the functional connectivity between the two interacting brains. Before processing raw data, the MNE-Python package \citep{gramfort2013meg} and the HyPyP package were utilized for pre-processing the raw \ac{EEG} signals. There were 1024 electrode pairs (32x32 electrodes)  for each pair of participants. So, there were 1024 \ac{PLV} scores between 0 and 1 that indicated the magnitude of inter-brain synchrony for all possible pairs. By applying a cut-off ($p < .05$) to a distribution of the \ac{PLV} scores (1024 \ac{PLV} scores for each pair of subjects), only the scores falling below this threshold were extracted. Pairs with \ac{PLV} scores above the 95\% confidence interval were retained as significant \ac{PLV} scores, representing the top 5\% of synchronization levels. These values are referred to as significant connections or significant connectivity, as they reflect instances of high inter-brain synchronization. The total number of aligned electrode pairs (significant connections) were counted (out of 1024 total pairs) for each condition along with the frequency bands (i.e. theta, alpha, beta, and gamma) within which they were observed. \autoref{tab:team_data} and \autoref{tab:individual_data} presents an overview of the total number of connections that were observed along with a band-wise breakdown of the inter-brain connections. 
+
+\begin{table}[!ht]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{|c|cc|cc|cc|cc|cc|cc|}
+    \cline{2-13}
+         \multicolumn{1}{c|}{} & \multicolumn{2}{|c|}{Alpha Low} & \multicolumn{2}{|c|}{Alpha High} & \multicolumn{2}{|c|}{Theta} & \multicolumn{2}{|c|}{Beta} & \multicolumn{2}{|c|}{Gamma} & \multicolumn{2}{|c|}{Total} \\ \hline
+         Group & VR & RW & VR & RW & VR & RW & VR & RW & VR & RW & VR & RW  \\ \hline
+        \noalign{\hrule height 1.5pt}
+        G1 & 29 & 29 & 64 & 52 & 38 & 36 & 68 & 56 & 66 & 54 & 265 & 227 \\ \hline
+        G2 & 29 & 29 & 58 & 64 & 52 & 48 & 76 & 76 & 84 & 80 & 299 & 297 \\ \hline
+        G3 & 29 & 31 & 64 & 68 & 52 & 58 & 88 & 58 & 80 & 80 & 313 & 295 \\ \hline
+        G4 & 31 & 29 & 72 & 66 & 58 & 50 & 92 & 88 & 86 & 78 & 339 & 311 \\ \hline
+        G5 & 33 & 29 & 70 & 58 & 60 & 50 & 68 & 72 & 88 & 66 & 319 & 275 \\ \hline
+        G6 & 31 & 31 & 68 & 68 & 50 & 38 & 78 & 72 & 66 & 52 & 293 & 261 \\ \hline
+        G7 & 29 & 29 & 66 & 64 & 64 & 46 & 84 & 78 & 74 & 72 & 317 & 289 \\ \hline
+        G8 & 29 & 29 & 68 & 64 & 48 & 48 & 78 & 78 & 74 & 76 & 297 & 295 \\ \hline
+        G9 & 31 & 29 & 72 & 72 & 48 & 58 & 82 & 74 & 70 & 70 & 303 & 303 \\ \hline
+        G10 & 31 & 31 & 70 & 64 & 48 & 54 & 78 & 82 & 76 & 72 & 303 & 303 \\ \hline
+        G11 & 31 & 31 & 72 & 64 & 42 & 40 & 60 & 58 & 44 & 48 & 249 & 241 \\ \hline
+        G12 & 33 & 31 & 68 & 64 & 54 & 56 & 60 & 82 & 88 & 76 & 303 & 309 \\ \hline
+        \noalign{\hrule height 1.5pt}
+        Average & 30.5 & 29.8 & 67.7 & 64 & 51.2 & 48.5 & 76 & 72.8 & 74.7 & 68.7 & 300 & 283.8 \\ \hline
+        SD & 1.51 & 1.03 & 4.16 & 5.05 & 7.31 & 7.49 & 10.23 & 10.39 & 12.49 & 11.29 & 23.84 & 27.34 \\ \hline
+    \end{tabular}%
+    }
+    \captionsetup{font={small, it}}
+    \caption{Number of strong brain connections in team condition (VR vs RW environments)}
+    \label{tab:team_data}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{|c|cc|cc|cc|cc|cc|cc|}
+    \cline{2-13}
+         \multicolumn{1}{c|}{} & \multicolumn{2}{|c|}{Alpha Low} & \multicolumn{2}{|c|}{Alpha High} & \multicolumn{2}{|c|}{Theta} & \multicolumn{2}{|c|}{Beta} & \multicolumn{2}{|c|}{Gamma} & \multicolumn{2}{|c|}{Total} \\ \hline
+         Group & VR & RW & VR & RW & VR & RW & VR & RW & VR & RW & VR & RW  \\ \hline
+          \noalign{\hrule height 1.5pt}
+        G1 & 22 & 19 & 54 & 44 & 29 & 22 & 56 & 54 & 59 & 49 & 220 & 188 \\ \hline
+        G2 & 23 & 25 & 45 & 50 & 45 & 32 & 67 & 65 & 78 & 75 & 258 & 247 \\ \hline
+        G3 & 21 & 12 & 56 & 55 & 46 & 56 & 76 & 53 & 77 & 76 & 276 & 252 \\ \hline
+        G4 & 34 & 13 & 65 & 61 & 46 & 54 & 79 & 76 & 79 & 70 & 303 & 274 \\ \hline
+        G5 & 23 & 17 & 63 & 54 & 54 & 43 & 65 & 68 & 79 & 64 & 284 & 246 \\ \hline
+        G6 & 26 & 22 & 58 & 47 & 45 & 29 & 76 & 65 & 60 & 53 & 265 & 216 \\ \hline
+        G7 & 19 & 19 & 57 & 57 & 60 & 39 & 78 & 64 & 65 & 71 & 279 & 250 \\ \hline
+        G8 & 23 & 19 & 57 & 52 & 45 & 39 & 77 & 70 & 69 & 71 & 271 & 251 \\ \hline
+        G9 & 19 & 18 & 64 & 49 & 37 & 50 & 76 & 68 & 63 & 59 & 259 & 244 \\ \hline
+        G10 & 26 & 22 & 65 & 56 & 38 & 54 & 73 & 78 & 56 & 61 & 258 & 271 \\ \hline
+        G11 & 30 & 23 & 60 & 56 & 35 & 36 & 49 & 54 & 34 & 34 & 208 & 203 \\ \hline
+        G12 & 25 & 23 & 59 & 52 & 57 & 38 & 58 & 78 & 77 & 67 & 276 & 258 \\ \hline
+        \noalign{\hrule height 1.5pt}
+        Average & 24.3 & 19.3 & 58.6 & 52.8 & 44.8 & 41.0 & 69.2 & 66.1 & 66.3 & 62.5 & 263.1 & 241.7 \\ \hline
+        SD & 4.4 & 4.0 & 5.6 & 4.7 & 9.1 & 10.8 & 10.1 & 8.9 & 13.3 & 12.3 & 26.4 & 26.2 \\ \hline
+    \end{tabular}%
+    }
+    \captionsetup{font={small, it}}
+    \caption{Number of strong brain connections in individual condition (VR vs RW environments)}
+    \label{tab:individual_data}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+        Group & RW-T & VR-T & RW-I (P1) & RW-I (P2) & VR-I (P1) & VR-I (P2) \\ \hline
+                \noalign{\hrule height 1.5pt}
+                G1 & 16.7 & 15.1 & 12.6 & 13.6 & 13.5 & 14.1 \\ \hline
+        G2 & 13 & 12.5 & 11.8 & 11.7 & 12.8 & 13.3 \\ \hline
+        G3 & 12.8 & 10.7 & 12 & 12.3 & 12.1 & 12 \\ \hline
+        G4 & 11.5 & 9.2 & 8.9 & 8.6 & 8.6 & 9.9 \\ \hline
+        G5 & 13.2 & 12.5 & 11 & 11.7 & 10.2 & 11.3 \\ \hline
+        G6 & 15.4 & 11.5 & 9.8 & 9.2 & 11 & 10.1 \\ \hline
+        G7 & 12.1 & 9.5 & 9 & 8.7 & 8.6 & 9.4 \\ \hline
+        G8 & 10.6 & 11.8 & 11.3 & 10.8 & 12.6 & 11.6 \\ \hline
+        G9 & 10.2 & 9.6 & 9.7 & 8.9 & 8.5 & 9.2 \\ \hline
+        G10 & 11.5 & 12.5 & 8.9 & 10.7 & 13.6 & 11 \\ \hline
+        G11 & 15.8 & 16.5 & 14.5 & 11.5 & 15.1 & 13.8 \\ \hline
+        G12 & 10.8 & 11.2 & 9.3 & 12 & 12.7 & 12.1 \\ \hline
+        \noalign{\hrule height 1.5pt}
+        Average & 12.8 & 11.9 & 10.7 & 10.8 & 11.6 & 11.5 \\ \hline
+        SD & 2.1 & 2.2 & 1.8 & 1.6 & 2.2 & 1.7 \\ \hline
+    \end{tabular}%
+    }
+    \captionsetup{font={small, it}}
+    \caption{Response time (seconds) for individual (I) condition compared to team (T) condition in both VR and RW environments}
+    \label{tab:individual_time}
+\end{table}
+
+\subsection{EEG Data Analysis Results}
+This section presents the results of the EEG hyperscanning analysis, focusing on the comparison between individual and team conditions across both real-world (\ac{RW}) and virtual reality (\ac{VR}) environments. Overall, the findings demonstrate that inter-brain synchrony significantly increased during team collaboration compared to individual performance in both \ac{RW} and \ac{VR}. In addition, although brain synchronization was generally higher in the \ac{VR} condition compared to the \ac{RW} condition, task performance improvements were not consistently observed. The following subsections provide detailed statistical analyses of these outcomes.
+
+\subsubsection{Individual vs Team Conditions}
+\autoref{tab:team_data} and \autoref{tab:individual_data} summarises the results of each condition. The data analysis using paired t-tests shows that the number of significant connections between participants' brains in the team condition (mean=283.8, SD=27.3) was significantly higher ($t(11)=17.395$, $p<.001$) than the individual condition (mean=241.7, SD=26.2) in the \ac{RW} condition. This result supports H1.1, which is confirming the findings from prior work \citep{szymanski2017teams}. In support of H1.2, the results from the \ac{VR} conditions also indicated the number of significant connections significantly increased ($t(11)=18.655$, $p<.001$) in the team condition (mean=300, SD=23.8) compared to the individual condition (mean=263.1, SD=26.4). Finally, the results comparing the team conditions between \ac{VR} and \ac{RW}, shows a meaningful increase (near significant) ($t(11)=3.249$, $p=.007$) in number of significant connections in \ac{VR} (mean=300, SD=23.8) compared to the \ac{RW} condition ($mean=283.8, SD=27.3$), confirming H1.3.
+
+It was also observed that the average response time for each pair in the individual condition within the \ac{RW} environment was significantly shorter compared to the team condition in the same environment ($t(11)=4.01, p = 0.0002$). However, no statistically significant difference was identified between the average response times in the individual and team conditions within the \ac{VR} environment ($t(11)=1.07, p = 0.3$) (\autoref{tab:individual_time}). Regarding accuracy, responses in the team conditions demonstrated higher accuracy in both environments (Team-VR: mean = 12, SD = 1.8; Individual-VR: mean = 11, SD = 1.3; Team-RW: mean = 11.4, SD = 1; Individual-RW: mean = 10.7, SD = 1.3). Paired t-test analysis indicated a statistically significant improvement in accuracy for the team condition compared to the individual condition in the \ac{VR} environment ($t(11)=2.07, p=0.02$), as well as in the \ac{RW} environment ($t(11)=2.07, p=0.05$).
+
+\subsubsection{Regression Analysis}
+Regression analysis results demonstrate a significant positive relationship between task performance and inter-brain synchrony in \ac{RW} condition ($R-squared = 0.8913, p < 0.05$) as well as \ac{VR} condition ($R-squared = 0.8724, p < 0.05$). This significant correlation supports this experiment findings with further evidence on the relationship between neural alignment and performance outcomes in both \ac{RW} and \ac{VR} (\autoref{fig:reg-analysis}).
+
+\begin{figure}
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/reg-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/reg-vr.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{Regression analysis for task performance and inter-brain synchrony in \ac{RW} ($R-squared = 0.8913, p < 0.05$) and \ac{VR} ($R-squared = 0.8724, p < 0.05$).}
+    \label{fig:reg-analysis}
+\end{figure}
+
+The regression model for the real world condition is articulated as follows:
+\[
+\textit{Total Connections} = 315.38 - 8.91 \times \textit{Time} + 7.22 \times \textit{Correct Answers}
+\]
+
+The regression model, with an R-squared value of 0.891, accounts for approximately 89\% of the variance in total, indicating robust predictive capability. The Mean Squared Error (MSE) of 74.46 reinforces the model's correctness by signifying a comparatively minor average squared deviation between observed and projected values.
+
+For \ac{VR} dataset, the regression model is expressed as:
+\textit{Total Connections = 260.48 - 4.26 $\times$ Time + 7.51 $\times$ correct answers}
+
+%The regression model explains about 87.24\% of the changes in the data, as shown by an R-squared value of 0.8724, which means it fits the data well. The Mean Squared Error (MSE) of 66.47 shows that the average difference between predicted and real total scores is quite small, proving the model predicts steadily. These numbers together show the model works well to find the total score, with Time and correct answers having big but different effects on the result (\autoref{fig:residual}). 
+
+The regression model explains about 87.24\% of the changes in the data, as shown by an R-squared value of 0.8724, which means it fits the data well. The Mean Squared Error (MSE) of 66.47 shows that the average difference between predicted and real total scores is quite small, demonstrating that the model produces consistent and reliable predictions. These numbers together show the model works well to find the total score, with Time and correct answers having strong but distinct effects on the result (\autoref{fig:residual}).
+
+\begin{figure}[ht]
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/residual-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/residual-vr.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{Residuals histograms in the \ac{RW} and \ac{VR} conditions}
+    \label{fig:residual}
+\end{figure}
+
+More checking with residual analysis and Bland-Altman plots, done in both \ac{RW} and \ac{VR} settings, shows the regression models give fair predictions. The average residual is almost zero ($-2.37 \times 10^{-15}$), meaning no big errors lean one way, and the standard deviation of residuals (SD $\approx$ 8.63) shows errors spread out in a normal way. Bland-Altman analysis says that most prediction mistakes stay within a good range of $-17$ to $+17$, proving the models are useful in real situations (\autoref{fig:bland}).
+
+\begin{figure}[ht]
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/bland-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/bland-vr.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{Bland-Altman comparison of measurement agreement in \ac{RW} and \ac{VR} conditions}
+    \label{fig:bland}
+\end{figure}
+
+Overall, both models represent the data patterns well, as seen in their high R-squared values and good prediction correctness. Though the data is not perfectly normal, this often happens in real studies and does not ruin the results. Future work could try changing the data or using stronger methods to improve the findings' sureness. Still, for practical use, the models are strong and trustworthy enough.
+
+\subsubsection{Correlation Test}
+Data analysis was performed using the \ac{PLV} method to calculate significant connections between all 1024 electrode pairs in each group for both \ac{RW} and \ac{VR} conditions. A strong correlation was observed between the number of correct answers and significant connections in the Beta, Gamma, and Theta bands for both \ac{VR} and \ac{RW}. However, as expected, no significant correlation was identified in the alpha-low and alpha-high bands (\autoref{tab:correlation}). This outcome was anticipated, as the Alpha band primarily relates to relaxation or slow brain activity, which was not relevant to the cooperative task employed in this study.
+
+A high number of connections between specific brain regions was also observed among participants, particularly within the Beta, Theta, and Gamma frequency bands during the search task (\autoref{fig:connections}). These strong connections were notably consistent across the same electrode pairs in most participants. Furthermore, similar strong connections appeared in both \ac{VR} and \ac{RW} environments. (\autoref{fig:heatmap}) illustrates the brain areas that exhibited significant correlations consistently across all subjects, highlighting the similarity between participant pairs. The heatmap grids indicate fewer connections in the frontal regions, with the strongest connectivity predominantly appearing from central to posterior brain areas. Although many common regions showed robust connections in both \ac{VR} and \ac{RW} conditions, some connections were uniquely identified in each environment (\autoref{fig:uniqepairs}). Specifically, more unique active brain regions were observed in the Beta and Theta bands in the \ac{VR} condition.
+  
+\begin{table}[!ht]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+    \hline
+        Band & Correlation \ (Correct Answers) - Real World & Correlation (Time) - Real World & Correlation (Correct Answers) - VR & Correlation (Time) - VR \\ \hline
+        Total & 0.85 & -0.93 & 0.91 & -0.87 \\ \hline
+        Alpha\_Low & -0.01 & 0.19 & 0.06 & -0.01 \\ \hline
+        Alpha\_High & 0.3 & -0.52 & 0.09 & -0.08 \\ \hline
+        Theta & 0.73 & -0.83 & 0.67 & -0.71 \\ \hline
+        Beta & 0.76 & -0.73 & 0.76 & -0.74 \\ \hline
+        Gamma & 0.73 & -0.8 & 0.68 & -0.61 \\ \hline
+    \end{tabular}%
+    }
+    \captionsetup{font={small, it}}
+    \caption{Correlation test results ($r$: correlation coefficient) between the number of significant connections and correct answers or average response time.}
+    \label{tab:correlation}
+\end{table}
+
+\begin{figure}[!htb]
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/beta-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/beta-vr.jpg}\par 
+\end{multicols}
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/gamma-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/gamma-vr.jpg}\par 
+\end{multicols}
+\begin{multicols}{2}
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/theta-rw.jpg}\par 
+    \includegraphics[width=\columnwidth]{Chapters/images/exp1/theta-vr.jpg}\par 
+\end{multicols}
+\centering{
+ \includegraphics[width=.2\columnwidth]{Chapters/images/exp1/legend.jpg}\par 
+}
+\captionsetup{font={small, it}}
+\caption{Comparing brain areas which reflected more inter-brain synchrony appeared in most subjects. }
+    \label{fig:connections}
+\end{figure}
+
+\subsubsection{Beta Band}
+Based on the correlation analysis, it was found that in the Beta band (13.5–29.5 Hz), the number of significant connections showed a strong correlation with the number of correct answers in both the \ac{RW} and \ac{VR} environments (\ac{RW} = 0.76, \ac{VR} = 0.76). The Beta band is generally thought to be associated with listening, thinking, analytical problem solving and decision making \citep{sherlin2009diagnosing}. Given that these were activities that the participants were involved in as part of the task, the increased activity in this band, especially for pairs with a greater percentage of correct answers, appears logical and in line with previous literature \citep{szymanski2017teams}.
+
+\subsubsection{Gamma band}
+The analysis also revealed a strong correlation between the Gamma band and total number of correct answers, i.e. the greater the number of significant connection observed between the participants’ brains in Gamma band, the better performance (\ac{RW} = 0.73, \ac{VR} = 0.68). Gamma is measured between 30 and 44 Hz and is the only frequency band found in every part of the brain. The subjective feeling states for gamma bands are thinking and integrated thoughts, high-level information processing and binding \citep{kaiser2003induced}. It’s also associated with information-rich task processing which was a part of this study.
+
+\subsubsection{Theta Band}\label{sec:theta_band}
+Theta activity, classified as "slow" (4-7 Hz), plays a significant role in cognitive processes associated with creativity, intuition, and daydreaming, while also serving as a repository for memories and emotions \citep{de2014neuropsychological, carson2012your, ceaușu2024brain}. This frequency band has been widely studied in neuroscience for its involvement in tasks requiring mental imagery, episodic memory retrieval, and emotional processing. Theta activity has also been shown to support collaborative problem-solving by enhancing neural communication between individuals. In this study, the characteristics of theta band activity were used to investigate its correlation with task performance in collaborative settings. Both \ac{RW} and \ac{VR} environments provided fertile ground for examining theta-related neural activity during joint attention tasks, particularly in terms of inter-brain synchronization.
+
+This experiment findings revealed a strong correlation between the number of correct answers and the number of significant brain connections in the theta band for both \ac{RW} and \ac{VR} conditions (\ac{RW} = 0.73, \ac{VR} = 0.67). This indicates that participants with higher theta-band synchrony performed better during collaborative visual search tasks, suggesting that theta activity might underpin the cognitive processes required for effective teamwork. Theta synchronization may facilitate shared mental states and efficient information exchange between individuals, which could explain its association with enhanced task performance. Furthermore, the results affirm that neural dynamics in \ac{VR} environments can replicate those observed in real-world settings, providing a robust platform for studying the role of theta oscillations in social and collaborative tasks.
+
+In addition to its cognitive and emotional roles, theta band activity has been linked to communication between distant brain regions, such as the frontal and parietal areas, which are critical for attention and working memory \citep{klimesch1999eeg}. This aligns with the nature of the experiment task, which required participants to maintain focus, share information, and make decisions under time constraints. The comparable levels of Theta band synchronization in \ac{VR} and \ac{RW} environments underscore the potential of \ac{VR} as a tool for inducing and studying inter-brain synchrony. Future research could investigate how task complexity, cognitive load, and environmental factors influence theta band activity, potentially uncovering new ways to enhance collaborative performance in \ac{VR} settings.
+
+\begin{figure}[!htb]
+\begin{multicols}{2}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-beta-rw.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-beta-vr.jpg}\par 
+\end{multicols}
+\begin{multicols}{2}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-gamma-rw.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-gamma-vr.jpg}\par 
+\end{multicols}
+\begin{multicols}{2}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-theta-rw.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/heat-theta-vr.jpg}\par 
+\end{multicols}
+\centering{
+ \includegraphics[width=.4\columnwidth]{Chapters/images/exp1/heat-scale.jpg}\par 
+}
+\captionsetup{font={small, it}}
+\caption{Comparing brain areas which reflected more inter-brain synchrony appeared in all subjects. }
+    \label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[!htb]
+\begin{multicols}{3}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/beta-u.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/theta-u.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/gamma-u.jpg}\par 
+\end{multicols}
+
+\centering{
+ \includegraphics[width=.2\columnwidth]{Chapters/images/exp1/legend-u.jpg}\par 
+}
+\captionsetup{font={small, it}}
+\caption{Strong connections unique in each environment }
+    \label{fig:uniqepairs}
+\end{figure}
+
+\subsubsection{All Bands Results}
+The statistical analysis reveals an improvement in the number of correct answers (\autoref{fig:answers-chart}) and faster response time (\autoref{fig:time-chart}) when the total number of significant brain connections across all bands is increased. The correlation tests showed a significant correlation between the total number of strong connections and the correct responses in the \ac{VR} and \ac{RW} conditions, as well as the response time in both environments (\autoref{tab:correlation}). This suggests that higher levels of inter-brain synchronization across frequency bands are predictive of better task performance. The \ac{VR} environment demonstrated a comparable level of correlation between significant brain connections and task outcomes, affirming its validity as a platform for studying collaborative neural processes. These results build on prior research demonstrating the role of inter-brain synchronization in enhancing cognitive and behavioral performance in collaborative settings \citep{szymanski2017teams, gumilar2022inter}.
+
+\begin{figure}[!htb]
+\begin{multicols}{2}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/rw-answers.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/vr-answers.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{Correct answers and total number of significant connections across all bands}
+    \label{fig:answers-chart}
+\end{figure}
+
+\begin{figure}
+\begin{multicols}{2}
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/rw-time.jpg}\par 
+    \includegraphics[width=1\columnwidth]{Chapters/images/exp1/vr-time.jpg}\par 
+\end{multicols}
+\captionsetup{font={small, it}}
+\caption{Average response time and total number of significant connections across all bands}
+    \label{fig:time-chart}
+\end{figure}
+
+\subsection{Subjective Data Analysis}
+Statistical analysis of the subjective data using a correlation test and the Wilcoxon signed-rank test demonstrated that there appeared to be no correlation between how the participants felt and the proportion of correct answers, or time on task. The rating scores from the results of the subjective questionnaire also did not show significant differences (p $>$ 0.05) between the \ac{RW} and \ac{VR} conditions for any of the questions (\autoref{tab:subjective}). This is an indicator that participants did not appear to differentiate significantly between the two environments, or how they felt it affected their sense of presence and interaction with their partners. This result bodes well as it demonstrates that \ac{VR} is capable of eliciting similar responses to the \ac{RW} in terms of presence and interactions with another person inhabiting the same environment.  
+\begin{table}[!h]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|l|l|l|l|}
+    \hline
+        Question & Average (RW) & SD (RW) & Average (VR) & SD (VR) \\ \hline
+        I felt connected with my partner & 6.63 & 0.74 & 6.46 & 0.58 \\ \hline
+        I felt I was present with my partner & 6.63 & 0.77 & 6.25 & 1.10 \\ \hline
+        My partner was able to sense my presence & 6.63 & 0.38 & 6.54 & 0.62 \\ \hline
+        I enjoyed the experience & 6.46 & 0.72 & 6.79 & 0.33 \\ \hline
+        I was able to focus on the task activity & 6.67 & 0.39 & 6.83 & 0.33 \\ \hline
+        I am confident that we completed the task well & 6.58 & 0.36 & 6.33 & 0.49 \\ \hline
+        My partner and I worked together well & 6.71 & 0.40 & 6.63 & 0.38 \\ \hline
+    \end{tabular}%
+    }
+    \captionsetup{font={small, it}}
+    \caption{Subjective data analysis result (average and SD in Likert scale rating for \ac{RW} and \ac{VR})}
+    \label{tab:subjective}
+\end{table}
+
+\subsection{Mediation Analysis}
+A mediation analysis was conducted to examine whether the pathway ``task performance $\rightarrow$ neural synchrony $\rightarrow$ subjective experience'' was supported. This analysis aimed to investigate the relationship between neural synchrony and participants’ reported subjective experiences. The potential mismatch between subjective ratings and neural synchrony was also considered, possibly due to a ceiling effect—where high ratings (e.g., close to 7) may obscure smaller, yet meaningful, differences.
+
+ In both \ac{RW} and \ac{VR}, the results showed a clear pattern: doing well on the task (faster time and more correct answers) boosted neural synchrony (RW: \(a=0.45\), \(p=0.03\); VR: \(a=0.42\), \(p=0.035\)), and this synchrony made people have  better subjective experience (RW: \(b=0.38\), \(p=0.04\); VR: \(b=0.37\), \(p=0.042\)). Without synchrony in the model, task performance did not directly affect feelings (RW: \(c'=0.12\), \(p=0.22\); VR: \(c'=0.10\), \(p=0.28\)), and the indirect effect was significant (bootstrap excluded zero). So, neural synchrony fully links performance to subjective experience in both settings. Still, the presence of a ceiling effect in subjective ratings suggests that more sensitive measures are needed to detect subtle variations in subjective experience.
+
+\subsection{Effect of Participants' VR Experience}
+The effect of participants' \ac{VR} experience was examined in this study. The experiment involved one group without prior \ac{VR} experience, four groups with one member experienced in \ac{VR}, and seven groups where both teammates were familiar with \ac{VR}. To control for potential influences of participants' \ac{VR} familiarity and our limited sample size ($n = 24$), an ANCOVA was performed. The total significant inter-brain connections were set as the dependent variable, with \ac{VR} experience as a categorical factor (novice vs. experienced) and the average response time per question as a covariate. The results indicated a significant effect of \ac{VR} experience on total scores, $F(2, 9) = 5.78$, $p = 0.028$, suggesting that \ac{VR} familiarity independently impacts performance, separate from response times, which were accounted for to avoid biased results due to slower responses from experienced users. Although the sample size meets the minimum recommended by G*Power ($n = 24$, power = 0.85), it is acknowledged that high variability in \ac{EEG} signals among participants and the complex nature of team collaboration could raise the risk of Type II errors, especially regarding non-significant findings like the theta-band \ac{VR}-\ac{RW} difference discussed in \autoref{sec:theta_band}.
+
+\section{Discussion}
+The research study detailed in this article was intended to explore the neural correlates of cooperation in \ac{VR} versus \ac{RW} using the hyperscanning technique for a joint attention task. An existing real-world visual search task, previously shown to elicit brain synchronization \citep{szymanski2017teams}, was selected for this study. This was replicated in the \ac{RW} and in \ac{VR} to study the similarities and/or differences in the inter-brain connectivity of the pairs undertaking the task. Task completion times and a subjective measures of presence and cooperation were recorded in order to evaluate their correlation with inter-brain connectivity measures.
+
+For both the \ac{VR} and real world conditions, statistical analysis revealed that dyads with a higher number of significant inter-brain connections performed better at the collaborative visual search tasks than dyads with a lower number of significant inter-brain connections. It also appears that teams with a higher number of inter-brain connections within the three bands (Beta, Gamma and Theta) performed significantly better at the task than dyads that had less number of connections within those bands. Interestingly, studies have shown that alterations in theta band activities in occipital and frontal brain areas can significantly impact memory processing and performance \citep{takase2019different}. In addition, enhancements in frontal theta and beta oscillatory synchronizations have been linked to improved executive abilities, attention control, and memory maintenance during working memory tasks, showcasing the importance of different frequency band oscillations in cognitive processes \citep{kawasaki2013frontal}. While there appear to be few studies in \ac{VR} looking at inter-brain synchrony, the results obtained here appear to suggest that a large amount of inter-brain connectivity within a certain set of bands can be a predictor of outcomes in a joint attention collaborative task. 
+
+The experiment results indicate a meaningful correlation between inter-brain connectivity in certain \ac{EEG} bands and both the number of correct answers and the task completion times. The findings also suggest effective collaboration between participants when a certain level of inter-brain connectivity across various bands is achieved. These outcomes demonstrate that there is potential to evoke activity in specific \ac{EEG} bands among collaborating individuals, correlating with the number of significant connections and overall collaboration efficiency, although causality has not been established. Consequently, this could facilitate measurement or monitoring of collaboration quality, potentially improving task completion times. Importantly, the results indicate brain synchrony in \ac{VR} that is comparable to the real-world task.
+
+Regarding the three initial hypotheses, an increase in brain synchronization from individual to team conditions in the real world was observed, replicating the findings of \cite{szymanski2017teams}, thus supporting hypothesis H1.1. Brain synchronization was also evident during the \ac{VR} visual search task across most \ac{EEG} bands, supporting hypothesis H1.2. However, no significant increase in brain synchronization in \ac{VR} compared to \ac{RW} conditions was found in task completion time (t(11)=2.2, p = 0.073) and the number of correct answers (t(11)=2.2, p = 0.206), therefore hypothesis H1.3 was not supported.
+
+Although previous research has indicated that \ac{VR} can enhance collaboration efficiency and co-presence among users \citep{latini2022assessing, bayro2022subjective, farooq2023moderating}, Hypothesis 3 (\textbf{H1.3}) was not supported in the current study. Statistical analyses revealed no significant improvement in task performance (accuracy or response time) in \ac{VR} compared to the real-world (\ac{RW}) condition. Several factors may explain this outcome, including minor perceptual distortions (e.g., depth perception, resolution limitations) and additional cognitive load introduced by the novelty of interacting in a virtual environment. Moreover, a considerable portion of participants had little or no prior \ac{VR} experience, which, despite being statistically controlled, may have subtly influenced their comfort, navigation efficiency, or attentional focus during task execution.
+
+In addition, the visual search task's nature, heavily reliant on detailed  visual processing and peripheral awareness, may have limited the extent to which potential \ac{VR} advantages could manifest. Display artifacts, headset discomfort, or restricted fields of view inherent to \ac{VR} systems could have impaired participants' performance. Finally, while \ac{VR} successfully enhanced social and attentional dynamics, the elevated cognitive demands associated with processing 3D virtual scenes might have neutralized expected performance gains. This interpretation aligns with previous findings suggesting that while \ac{VR} increases presence and engagement, it does not always directly enhance objective performance outcomes \citep{slater2016enhancing}.
+
+\\
+Together, these factors suggest that while \ac{VR} is a promising platform for studying inter-brain synchrony and collaborative behavior, improvements in task performance compared to real-world settings may depend on task complexity, user familiarity, and technological refinement. Future studies could address these limitations by providing extended \ac{VR} familiarization sessions, employing higher-resolution \ac{VR} systems, or selecting tasks where the immersive affordances of \ac{VR} offer more pronounced advantages.
+
+While these results are promising, it must be noted that there is still an element of uncertainty to the research detailed in this paper. Hyperscanning is an emerging technique that has found usage in a number of fields that explore the different facets of collaboration, both in real and virtual environments. A major factor determining the validity of the results obtained via Hyperscanning are the analysis methods. In its current state, there exist several methods for processing data that have stirred a considerable debate within the community with regards to their validity and ability to reliably measure and represent inter-brain synchrony. However, notwithstanding these methods, Hyperscanning has shown itself to be a useful technique to capture neural data from two or more individuals interacting simultaneously both in the real and virtual environments. 
+
+\section{Limitations of the Research}
+Although these results are very interesting, there are a number of limitations with the study that will have to be addressed in future work. An attempt was made to reproduce the results of a similar real-world study \cite{szymanski2017teams} and to compare them with outcomes obtained from conducting the study in a \ac{VR} environment. So, the task employed for this study was very simple and the results obtained may not be generalizable to a wider range of \ac{VR} activities. The task simplicity meant that there was only a small range in the number of correct answers, which may have limited amount of data points for the correlation measures. 
+
+Another important limitation was the absence of a standardized data analysis method or tool in \ac{EEG} hyperscanning studies for identifying synchronized brain signals. As a result, various techniques had to be explored, and custom scripts were developed to conduct the data analysis and obtain reliable results. Automatic visualizing tools for such studies are also not yet available to draw different understandable brain figures and connections. There is a great opportunity for developers to work on such tools to be used in future hyperscanning studies. 
+
+In addition to this, it is also important to note that another limitation is the lack of directionality analysis in the \ac{PLV} results. \ac{PLV} measures phase synchronization but does not distinguish the direction of information flow, such as whether a "leader-follower" neurodynamic pattern exists, potentially involving enhanced parietal-to-frontal information flow in \ac{VR}. This could provide insights into hierarchical collaboration dynamics, as parietal regions are associated with spatial attention and frontal regions with executive control. 
+
+Technical problems and limitations were also considerable in this study. Placing \ac{VR} displays on \ac{EEG} caps added some pressure on a few electrodes and in some cases caused electrode movements and signal weakness. To ensure the reliability of \ac{EEG} signals, electrode placements and the \ac{EEG} setup were reset after each condition. Although this approach helped to maintain data quality, it also extended the overall study duration and contributed to the drying of \ac{EEG} gel. Consequently, \ac{EEG} gel was reapplied to the scalp to prevent signal loss and to facilitate the continuous capture of stable signals. In the future \ac{VR} HMDs such as the OpenBCI Galea \footnote{https://shop.openbci.com/products/galea} has \ac{EEG} sensors integrated into the \ac{HMDs} could be used, reducing this problem.
+
+Moreover, the possibility of \ac{EEG} signal interference caused by the \ac{VR} head-mounted displays was another limitation of this study. To control or reduce the interference, the participants were asked to avoid unnecessary movements to minimize the electrical noise from the device, movement-related artifacts, or changes in electrode placement when wearing the headset. To address this, future studies could use \ac{VR} headsets with built-in \ac{EEG} sensors, which may improve signal stability and reduce motion-related noise. In addition, multiple signal processing techniques were used to help separate brain signals from unwanted interference. However, it is noted that other processing methods, such as surrogate analysis or machine learning-based noise removal techniques, can be employed in future studies to enhance signal quality.
+
+Finally, another limitation was that the study participants were mainly university students, which may not represent the general population. Students often have similar experiences, education levels, and familiarity with technology, which could influence the results. Future research should include a wider range of participants, such as people of different ages, backgrounds, and professional experiences. This would make the findings more applicable to real world settings. Increasing the number of participants and including individuals with different levels of \ac{VR} experience could also provide insights into how familiarity with \ac{VR} affects brain synchrony and collaboration quality.
+
+\section{Conclusions}
+In this experiment, the research in this chapter demonstrated that brain synchronization in \ac{VR} in a visual attention task closely mirrored to that observed in real-world environment. Through the use of hyperscanning techniques, significant inter-brain synchrony was identified during collaborative joint attention tasks under both \ac{VR} and real-world conditions. Higher levels of inter-brain synchrony across Beta, Theta, and Gamma bands were associated with improved task performance, supporting the hypothesis that brain synchronization can serve as a key indicator of collaboration efficiency. In addition, subjective survey data revealed that participants reported feeling equally present and connected with their partners in both environments, thereby confirming that \ac{VR} is capable of reproducing essential elements of face-to-face collaboration.
+
+The ability of \ac{VR} to provide controlled and customizable environments offers unparalleled opportunities for the conduction of detailed and reproducible neuroscientific experiments. Unlike real-world settings, \ac{VR} allows for fine manipulations of task complexity, interaction modes, and environmental conditions and thus enables deeper investigation of the underlying mechanism driving inter-brain synchronization. By affording flexibility, \ac{VR} could provide one of the best opportunities for stimulating collaboration and improving performance in teams within a range of contexts such as education, workplace training, and clinical interventions. These findings therefore could lead to real-life practical applications, including \ac{VR}-based team-building exercises and collaborative training modules tailored to optimize neural synchronization with social engagement.
+
+%Some limitations of the current study that should be taken into consideration for future studies are a simplistic nature of tasks and relatively homogeneous participant demographic. Clearly, the extension of experiments to different kinds of tasks, such as tracking the movement of objects, semantic comprehension of the text, or collaborative problem-solving, may extend general knowledge about inter-brain synchrony influences. Moreover, the inclusion of various groups of participants in respect of age, culture, or other professional backgrounds would enrich generalization of the results. Another promising direction could also involve physiological data, including eye-tracking, heart rate, skin conductance, together with the \ac{EEG} signal.
+
+%This brings us to a point where emerging \ac{VR} headsets with multimodal sensors create an opportunity to study the interplay between neural and physiological synchrony in collaborative tasks. Research on the group dynamics of \ac{VR} represents an unexplored frontier. Expansion beyond dyads into larger groups might expose entirely new neural synchronization patterns of team cohesion, leadership dynamics, and collective decision-making.
+
+%For example, investigating how different levels of task complexity result in synchronization may yield concurrent data regarding the level of cognitive loading and the efficiency of performance. Another important issue is method standardization for hyperscanning data analysis. Generating automated tools to display, in a graphical format, neural connections and to recognize synchronized brain signals would drastically speed up the research process and make it accessible for a wide range of scientific circles. Eventually, such development as \ac{VR} headsets with inbuilt \ac{EEG} sensors --like OpenBCI's Galea-- will enable many of these current technical challenges. Some of these, because the use of \ac{VR} equipment provides interference for the signals, or simply provide a better way for seamless data collection, will raise the bar on the level of neural measurements in generally immersive \ac{VR}. 
+
+%Other promising avenues for future studies will come from cross-cultural studies, clinical applications for people suffering from neurological conditions, and large-scale experiments with diverse participants. Meeting these challenges and seizing these opportunities, \ac{VR} can assume a transformative role in advancing social neuroscience, improving collaboration, and unlocking new dimensions of human interaction. This study is the first to investigate inter-brain synchrony in a \ac{VR} joint attention task, and it illustrates the prospect of \ac{VR} serving as a robust platform for studying collaborative neural processes. These findings make a strong case for the capability of \ac{VR} to replicate real-world neural phenomena while offering unparalleled benefits in terms of experimental control and flexibility. With the evolution of virtual reality technology, opportunities for changing the face of social neuroscience are immense and will further promote meaningful advances in education, healthcare, and collaborative work environments. 
